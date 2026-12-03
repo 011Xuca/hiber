@@ -1,0 +1,137 @@
+{
+  "_nota": "Preguntas frecuentes de Hiber que muestra xuca.app: se editan acá y la web las toma de la rama main. \"general\" sale en https://xuca.app/preguntas-frecuentes/ y \"pagina\" en https://xuca.app/hiber/. Cada pregunta lleva texto en es y en. En las respuestas se puede usar <a>, <b>, <strong>, <i>, <em>, <code> y <br>; los enlaces tienen que empezar con https:// o con / (dentro de xuca.app).",
+  "general": [
+    {
+      "q": {
+        "es": "¿Por qué no está en la tienda del navegador?",
+        "en": "Why isn't it in the browser store?"
+      },
+      "a": {
+        "es": "Por ahora se distribuye como extensión descomprimida desde GitHub. Se carga con el modo desarrollador del navegador; los pasos están en la <a href=\"/hiber/\">página de Hiber</a>.",
+        "en": "For now it is distributed as an unpacked extension from GitHub. It is loaded with the browser's developer mode; the steps are on the <a href=\"/hiber/\">Hiber page</a>."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Funciona en Firefox y Safari?",
+        "en": "Does it work on Firefox and Safari?"
+      },
+      "a": {
+        "es": "En Firefox 128 o más sí, pero la carga es temporal (se borra al cerrar Firefox) y el limitador de RAM y CPU no funciona ahí. Safari no está soportado.",
+        "en": "On Firefox 128 or newer yes, but the install is temporary (it goes away when you close Firefox) and the RAM and CPU limiter does not work there. Safari is not supported."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Pierdo lo que tenía en una pestaña dormida?",
+        "en": "Do I lose what I had in a sleeping tab?"
+      },
+      "a": {
+        "es": "La pestaña se vuelve a cargar cuando la abrís. Hiber no duerme las pestañas que están sonando, reproduciendo video o con un formulario a medio escribir, y podés poner sitios en la lista blanca para que nunca se duerman.",
+        "en": "The tab reloads when you open it. Hiber does not put to sleep tabs that are playing sound or video or have a half-written form, and you can whitelist sites so they never sleep."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Cómo la desinstalo?",
+        "en": "How do I uninstall it?"
+      },
+      "a": {
+        "es": "Desde la página de extensiones de tu navegador (<code>chrome://extensions</code>, <code>edge://extensions</code>, etc.), botón Quitar. Al desinstalarla se abre la página de redes de 011Xuca.",
+        "en": "From your browser's extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>, etc.), Remove button. When uninstalled, it opens 011Xuca's socials page."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Qué hago si una página no carga bien con Hiber?",
+        "en": "What do I do if a page does not load properly with Hiber?"
+      },
+      "a": {
+        "es": "Si Hiber corta algo que la página necesitaba y queda a medio cargar o casi vacía, aparece un cartelito con lo bloqueado y el botón Pausar Hiber aquí. También podés apagar Hiber solo en esa página con el interruptor de arriba del popup. Los sitios pausados quedan en una lista que podés editar.",
+        "en": "If Hiber blocks something the page needed and it ends up half loaded or nearly empty, a small notice lists what was blocked, with a Pause Hiber here button. You can also turn Hiber off just on that page with the switch at the top of the popup. Paused sites stay in a list you can edit."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Cómo ahorro RAM en Chrome?",
+        "en": "How do I save RAM in Chrome?"
+      },
+      "a": {
+        "es": "Con Hiber, las pestañas que no usás se duermen solas y liberan su memoria. Más trucos en <a href=\"/guias/navegador-ram-cpu-pestanas/\">cómo bajar la RAM y la CPU del navegador</a>.",
+        "en": "With Hiber, tabs you do not use go to sleep and free their memory. More tips in <a href=\"/guias/navegador-ram-cpu-pestanas/\">how to lower the browser's RAM and CPU use</a>."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Cómo bloqueo anuncios en Kick, Twitch y YouTube?",
+        "en": "How do I block ads on Kick, Twitch and YouTube?"
+      },
+      "a": {
+        "es": "Hiber tiene un interruptor para cada uno. Los detalles de cómo actúa en cada sitio están en las <a href=\"/hiber/#faq\">preguntas de la página de Hiber</a>. YouTube cambia su código seguido, así que ahí el bloqueo puede dejar de andar hasta que se actualice Hiber.",
+        "en": "Hiber has a switch for each one. Details of how it acts on each site are in the <a href=\"/hiber/#faq\">questions on the Hiber page</a>. YouTube changes its code often, so blocking there may stop working until Hiber is updated."
+      }
+    }
+  ],
+  "pagina": [
+    {
+      "q": {
+        "es": "¿Cómo ahorro RAM en Chrome, Edge o Brave con Hiber?",
+        "en": "How do I save RAM in Chrome, Edge or Brave with Hiber?"
+      },
+      "a": {
+        "es": "Las pestañas que no usás se duermen solas y liberan su memoria (a los 10 minutos por defecto, configurable). Nunca duerme la pestaña activa, las fijadas, las que suenan o reproducen video ni un formulario a medio escribir. Más trucos en la guía <a href=\"/guias/navegador-ram-cpu-pestanas/\">cómo bajar la RAM y la CPU del navegador</a>.",
+        "en": "Tabs you do not use go to sleep on their own and free their memory (after 10 minutes by default, configurable). It never sleeps the active tab, pinned tabs, tabs playing sound or video or a half-filled form. More tips in the guide on <a href=\"/guias/navegador-ram-cpu-pestanas/\">lowering the browser's RAM and CPU use</a>."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Cómo bloquear anuncios en Kick, Twitch y YouTube?",
+        "en": "How do I block ads on Kick, Twitch and YouTube?"
+      },
+      "a": {
+        "es": "Hiber tiene un interruptor para cada uno. YouTube: corta el anuncio con la función del propio reproductor o lo pasa silenciado y a x2. Twitch: durante el corte usa el stream sin anuncios (360p) y vuelve a la calidad completa. Kick: corta los videos y banners de publicidad sin tocar el directo. YouTube cambia su código seguido, así que ahí el bloqueo puede dejar de andar hasta que se actualice Hiber.",
+        "en": "Hiber has a switch for each one. YouTube: it skips the ad with the player's own function or plays it muted at x2. Twitch: during the break it uses the ad-free stream (360p) and goes back to full quality. Kick: it cuts ad videos and banners without touching the live stream. YouTube changes its code often, so blocking there may stop working until Hiber is updated."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Hiber funciona en Firefox, Edge u Opera?",
+        "en": "Does Hiber work on Firefox, Edge or Opera?"
+      },
+      "a": {
+        "es": "Sí: Chrome, Edge, Brave, Opera / Opera GX, Vivaldi y Firefox 128 o más. En Firefox la carga es temporal y no hay limitador de RAM y CPU. Safari no está soportado.",
+        "en": "Yes: Chrome, Edge, Brave, Opera / Opera GX, Vivaldi and Firefox 128 or newer. On Firefox loading is temporary and there is no RAM and CPU limiter. Safari is not supported."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Es seguro Hiber? ¿Qué permisos pide?",
+        "en": "Is Hiber safe? What permissions does it ask for?"
+      },
+      "a": {
+        "es": "Es gratis y de código abierto. Pide acceso a todas las webs para recortar cada página y frenar pop-ups, pestañas para dormirlas, bloqueo de red (declarativeNetRequest) para cortar anuncios sin leer tus páginas y webRequest solo para ver qué se bloqueó y avisarte si una página quedó rota. No manda datos a ningún lado: solo baja una lista pública de dominios de anuncios cada ~3 días y lee la versión en GitHub cada 12 horas.",
+        "en": "It is free and open source. It asks for access to all sites to trim each page and stop pop-ups, tabs to put them to sleep, network blocking (declarativeNetRequest) to cut ads without reading your pages, and webRequest only to see what got blocked and warn you if a page broke. It sends no data anywhere: it only downloads a public list of ad domains every ~3 days and reads the version on GitHub every 12 hours."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Pierdo lo que tenía en una pestaña dormida?",
+        "en": "Do I lose what I had in a sleeping tab?"
+      },
+      "a": {
+        "es": "La pestaña se vuelve a cargar cuando la abrís. Hiber no duerme las pestañas que están sonando, reproduciendo video o con un formulario a medio escribir, y podés poner sitios en la lista blanca para que nunca se duerman.",
+        "en": "The tab reloads when you open it. Hiber does not sleep tabs that are playing sound, playing video or have a half-filled form, and you can whitelist sites so they never sleep."
+      }
+    },
+    {
+      "q": {
+        "es": "¿Cómo instalo Hiber si no está en la tienda del navegador?",
+        "en": "How do I install Hiber if it is not in the browser store?"
+      },
+      "a": {
+        "es": "Por ahora se instala como extensión descomprimida: bajás el zip de tu navegador desde GitHub y lo cargás con el modo desarrollador. Los pasos están en <a href=\"/hiber/#instalar\">la sección de instalación de esta página</a>.",
+        "en": "For now it is installed as an unpacked extension: you download your browser's zip from GitHub and load it with developer mode. The steps are in <a href=\"/hiber/#instalar\">the install section of this page</a>."
+      }
+    }
+  ]
+}
