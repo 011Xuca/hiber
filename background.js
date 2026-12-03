@@ -183,7 +183,7 @@ const start = () => {
   refreshList(false);
 };
 chrome.runtime.onInstalled.addListener(start);
-chrome.runtime.setUninstallURL('https://011xuca.github.io/links/');
+chrome.runtime.setUninstallURL('https://xuca.app/links/');
 chrome.runtime.onStartup.addListener(start);
 chrome.alarms.get('sweep').then((a) => { if (!a) start(); });
 chrome.alarms.onAlarm.addListener((a) => (a.name === 'sweep' ? sweep(false) : a.name === 'guard' ? guard() : a.name === 'lists' ? refreshList(false) : checkUpdate()));

@@ -59,7 +59,7 @@ It runs `build-firefox.js` and writes `dist/hiber-chrome-<version>.zip`, `-edge`
 The version comes from `version.txt`: push it to GitHub (`main` branch) too so the update notice matches.
 
 The zips are uploaded to the GitHub **release** (`hiber-<browser>-<version>.zip`, with that exact name). Hiber's page
-on `011xuca.github.io` and Brío's Download button look up the latest release and download the zip that fits the
+on `xuca.app` and Brío's Download button look up the latest release and download the zip that fits the
 user's browser (Chrome/Brave/Vivaldi → chrome, Edge, Opera, Firefox).
 
 ## What changes per browser
@@ -161,7 +161,7 @@ Corre `build-firefox.js` y deja `dist/hiber-chrome-<versión>.zip`, `-edge`, `-o
 La versión sale de `version.txt`: subila también a GitHub (rama `main`) para que el aviso de actualización coincida.
 
 Los zips se suben al **release** de GitHub (`hiber-<navegador>-<versión>.zip`, con ese nombre exacto). La página
-de Hiber en `011xuca.github.io` y el botón Descargar de Brío buscan el último release y bajan solos el zip
+de Hiber en `xuca.app` y el botón Descargar de Brío buscan el último release y bajan solos el zip
 que corresponde al navegador del usuario (Chrome/Brave/Vivaldi → chrome, Edge, Opera, Firefox).
 
 ### Qué cambia según el navegador
