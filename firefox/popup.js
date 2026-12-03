@@ -1,6 +1,6 @@
 const TXT = {
   es: {
-    upd: (v) => `Hay una versión nueva (${v}). Descargala acá`,
+    upd: (v) => `Hay una versión nueva (${v}); esta sigue funcionando. Para actualizar sin borrarla: tocá acá, bajá el zip, descomprimilo encima de la misma carpeta y tocá "Recargar extensión".`,
     active: 'Activa', tag: 'Duerme lo que no usás y recorta lo que pesa.',
     gSleep: 'Dormir pestañas', gGuard: 'Control de recursos', gRam: 'RAM máxima', gCpu: 'CPU máxima', gHint: 'La RAM es una estimación de las pestañas (Chrome); la CPU es la de TODO el equipo (juegos y otras apps incluidas), no solo la del navegador: se actúa si pasa el tope 3 min seguidos y solo con pestañas inactivas. Mínimo 1 GB y 1%. Si se pasa duerme pestañas y avisa; si queda imposible o el navegador se cuelga, se desactiva solo.', gSpeed: 'Rendimiento', gAds: 'Anuncios', gSites: 'Sitios',
     sleepAfter: 'Dormir tras', timeHint: 'Elegí el tiempo que quieras (mínimo 10 segundos). Se revisa cada ~30 s.',
@@ -37,7 +37,7 @@ const TXT = {
     },
   },
   en: {
-    upd: (v) => `New version available (${v}). Download it here`,
+    upd: (v) => `New version available (${v}); this one still works. To update without removing it: click here, download the zip, unzip it over the same folder and press "Reload extension".`,
     active: 'On', tag: 'Sleeps what you don\'t use and trims what\'s heavy.',
     gSleep: 'Sleep tabs', gGuard: 'Resource control', gRam: 'Max RAM', gCpu: 'Max CPU', gHint: 'RAM is an estimate for tabs (Chrome); CPU is for the WHOLE computer (games and other apps included), not just the browser: it acts only if over the limit for 3 minutes straight, and only on idle tabs. Minimum 1 GB and 1%. Going over puts tabs to sleep and notifies you; if the limits are impossible or the browser hangs, it turns itself off.', gSpeed: 'Performance', gAds: 'Ads', gSites: 'Sites',
     sleepAfter: 'Sleep after', timeHint: 'Pick any time you like (10 seconds minimum). Checked every ~30 s.',
@@ -225,8 +225,9 @@ function paintSite() {
 $('siteOn').onchange = (e) => {
   if (e.target.checked) s.pausedSites = (s.pausedSites || []).filter((p) => !(siteHost === p || siteHost.endsWith('.' + p)));
   else if (!hostPaused(siteHost)) s.pausedSites = [...(s.pausedSites || []), siteHost];
-  save(); render();
-  setTimeout(() => chrome.tabs.reload(tabId), 700);
+  render();
+  // Recargar solo cuando las reglas ya están aplicadas (antes era un temporizador y la pestaña a veces cargaba con los bloqueos viejos).
+  save().then(() => chrome.runtime.sendMessage('rules')).catch(() => {}).then(() => chrome.tabs.reload(tabId));
 };
 chrome.tabs.query({ active: true, currentWindow: true }).then(([t]) => {
   try { const u = new URL(t.url); if (/^https?:$/.test(u.protocol)) { siteHost = u.hostname; tabId = t.id; paintSite(); } } catch {}
