@@ -1,0 +1,36 @@
+{
+  "_nota": "Guías de Hiber que publica xuca.app: se editan acá y la web las toma de la rama main. Cada guía es una entrada de esta lista más el archivo guias/<slug>.html con el artículo. Los textos en inglés van en data-en. Los enlaces empiezan con https://, con / (dentro de xuca.app) o con #. Al cambiar una guía, actualizá \"modificado\".",
+  "guias": [
+    {
+      "slug": "navegador-ram-cpu-pestanas",
+      "etiqueta": {
+        "es": "Hiber · Navegador",
+        "en": "Hiber · Browser"
+      },
+      "titulo": {
+        "es": "Muchas pestañas abiertas: cómo bajar el uso de RAM y CPU del navegador",
+        "en": "Lots of open tabs: how to cut your browser's RAM and CPU use"
+      },
+      "resumen": {
+        "es": "Por qué el navegador se come la memoria, cómo ver qué pestaña gasta más y qué funciones (propias y de extensiones) la bajan de verdad.",
+        "en": "Why the browser eats memory, how to see which tab uses the most and which features (built-in and from extensions) actually reduce it."
+      },
+      "publicado": "2026-11-16",
+      "modificado": "2026-11-16",
+      "relacionadas": [
+        "medir-fps-benchmark",
+        "debloat-windows-seguro",
+        "preparar-windows-para-jugar"
+      ],
+      "seo": {
+        "titulo": "Lots of open tabs: how to cut your browser's RAM and CPU use · Xuca",
+        "descripcion": "Why Chrome, Edge or Firefox use so much RAM and CPU with many tabs, how to find which tab uses the most and what to do: memory saving, sleeping tabs and extensions.",
+        "descripcionEs": "Por qué Chrome, Edge o Firefox usan tanta RAM y CPU con muchas pestañas, cómo encontrar qué pestaña gasta más y qué hacer: ahorro de memoria, pestañas dormidas y extensiones.",
+        "claves": "ahorrar ram chrome, chrome consume mucha ram, bajar uso cpu navegador, muchas pestañas, suspender pestañas, 11 Xuca, 0 Xuca, 011xuca, @011xuca",
+        "clase": "p-hib",
+        "tituloEn": "Lots of open tabs: how to cut your browser's RAM and CPU use · 011Xuca",
+        "tituloEs": "Muchas pestañas abiertas: cómo bajar el uso de RAM y CPU del navegador · 011Xuca"
+      }
+    }
+  ]
+}
