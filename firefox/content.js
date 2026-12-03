@@ -63,7 +63,7 @@ function lazy() {
 
 // Pausa videos sin sonido al ocultar la pestaña y los reanuda al volver (los que suenan no se tocan).
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && (!st?.on || !st.bgvideo)) return;
+  if (document.hidden && (!st?.on || !st.bgvideo || isCloudGame(location.href))) return;
   if (document.hidden) {
     // 1s de espera y sin tocar el video flotante: el PiP automático y los sitios que arrancan mudos no se pausan
     setTimeout(() => document.hidden && document.querySelectorAll('video').forEach((v) => {

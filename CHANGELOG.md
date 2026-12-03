@@ -1,4 +1,8 @@
 # Changelog
+## 1.0.5
+### Arreglos
+- **Xbox Cloud Gaming**: Hiber ya no duerme ni pausa la pestaña de xbox.com/play, así no se pierde el turno en la cola.
+- **Aviso de versión nueva**: ahora explica que la versión instalada sigue funcionando y cómo actualizarla sin borrarla.
 ## 1.0.4
 ### Arreglos
 - **Hiber por sitio**: al apagar Hiber en una página, a veces la pestaña se recargaba antes de que las reglas estuvieran aplicadas y el sitio seguía detectando el bloqueador. Ahora el popup espera a que las reglas estén listas para recargar, y la excepción del sitio se agrega primero.
