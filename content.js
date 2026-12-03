@@ -50,7 +50,8 @@ const tweak = (n) => {
   }
   // Anuncio disfrazado ("Sign in / verify you're human"): iframe con srcdoc de la plantilla de esa red (habla con la página por postMessage {$G$:1}).
   if (st.trackers) for (const e of n.matches('iframe[srcdoc]') ? [n] : n.querySelectorAll?.('iframe[srcdoc]') || []) if (/[$]G[$]\s*:\s*1/.test(e.getAttribute('srcdoc'))) e.remove();
-  if (st.preload) for (const e of n.matches(PRE) ? [n] : n.querySelectorAll?.(PRE) || []) e.remove();
+  // Se desarman sin sacarlos: si se borran, los sitios hechos con React (Xbox Cloud) se caen al querer borrarlos ellos.
+  if (st.preload) for (const e of n.matches(PRE) ? [n] : n.querySelectorAll?.(PRE) || []) e.rel = 'hiber-off';
 };
 function lazy() {
   const on = st.on && (st.lazy || st.preload || st.trackers);

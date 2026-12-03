@@ -11,7 +11,7 @@ const P = {
 const D = { on: true, ...P.tranqui, unit: 'm', gramOn: false, gram: 4, gcpuOn: false, gcpu: 80, ghard: false, pip: true, ytads: true, twads: true, kickads: true, lists: true, vqa: false, whitelist: [], sleepList: [], pausedSites: [], lang: 'system', theme: 'system' };
 
 // Xbox Cloud Gaming: en la cola no suena nada, pero dormir o pausar la pestaña haría perder el turno.
-const isCloudGame = (url) => /^https:\/\/(www\.)?xbox\.com\/([a-z]{2}-[a-z]{2}\/)?play([/?#]|$)/i.test(url);
+const isCloudGame = (url) => /^https:\/\/(play\.xbox\.com\/|(www\.)?xbox\.com\/([a-z]{2}-[a-z]{2}\/)?play([/?#]|$))/i.test(url);
 
 // Cambiá esto por tu repo de GitHub (usuario/repo). Mientras diga USUARIO no se chequea nada.
 const REPO = '011Xuca/hiber';

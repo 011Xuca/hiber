@@ -1,7 +1,8 @@
 # Changelog
 ## 1.0.5
 ### Arreglos
-- **Xbox Cloud Gaming**: Hiber ya no duerme ni pausa la pestaña de xbox.com/play, así no se pierde el turno en la cola.
+- **Xbox Cloud Gaming no arrancaba** ("Something went wrong"): la opción de precarga borraba etiquetas que la página después quería borrar ella misma y se caía. Ahora las desactiva sin borrarlas (vale para cualquier sitio hecho con React).
+- **Xbox Cloud Gaming**: Hiber ya no duerme ni pausa la pestaña de play.xbox.com ni la de xbox.com/play, así no se pierde el turno en la cola.
 - **Aviso de versión nueva**: ahora explica que la versión instalada sigue funcionando y cómo actualizarla sin borrarla.
 ## 1.0.4
 ### Arreglos
