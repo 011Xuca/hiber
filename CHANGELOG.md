@@ -1,4 +1,10 @@
 # Changelog
+## 1.0.6
+### Arreglos
+- **jkanime volvía a abrir anuncios**: al tocar el reproductor se abría una pestaña de apuestas (o, según el anuncio, la misma pestaña se iba al anuncio). El script nuevo no espera tu clic en la página: se da cuenta de que entraste al reproductor (un iframe) porque la página pierde el foco, y abre el anuncio desde ahí. Ahora Hiber cuenta entrar a un iframe como haber tocado el video, así que ese anuncio se frena y el clic llega al reproductor (el video arranca al primer toque).
+- **Redirecciones a anuncios**: Hiber ahora también frena cuando una página manda la pestaña entera a un anuncio por código (`location.href`, `location.replace`), con las mismas reglas que los pop-ups: destino de anuncio conocido, o a otro sitio justo después de tocar el video, el fondo o el reproductor. Los enlaces que tocás, los botones, atrás/adelante, recargar y los inicios de sesión (Google, PayPal, Mercado Pago...) pasan siempre. En los iframes solo se frenan destinos de anuncio conocidos: los reproductores que saltan a un espejo siguen andando.
+- **Otros trucos del mismo anuncio**: abrir la ventana desde un iframe vacío creado por el propio anuncio, un formulario invisible con `target=_blank`, y "secuestrar" un enlace a otro sitio para abrir un tercero. Los tres se frenan.
+- **Lista de anuncios**: se suman eruptcapone.com (el script de jkanime), dossmanwinrow.qpon, ribsiuds.qpon y heroora.com (las páginas que abría).
 ## 1.0.5
 ### Arreglos
 - **Xbox Cloud Gaming no arrancaba** ("Something went wrong"): la opción de precarga borraba etiquetas que la página después quería borrar ella misma y se caía. Ahora las desactiva sin borrarlas (vale para cualquier sitio hecho con React).

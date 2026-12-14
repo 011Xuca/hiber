@@ -1,6 +1,6 @@
 if (typeof importScripts === 'function') importScripts('defaults.js'); // Firefox lo carga desde el manifest
 
-const TRACKERS = ['subduepaler.cyou', 'agl003.com', 'slunkenfulgora.click', 'doubleclick.net', 'googlesyndication.com', 'google-analytics.com', 'googletagservices.com',
+const TRACKERS = ['eruptcapone.com', 'dossmanwinrow.qpon', 'ribsiuds.qpon', 'heroora.com', 'subduepaler.cyou', 'agl003.com', 'slunkenfulgora.click', 'doubleclick.net', 'googlesyndication.com', 'google-analytics.com', 'googletagservices.com',
   'adservice.google.com', 'connect.facebook.net', 'hotjar.com', 'scorecardresearch.com', 'taboola.com',
   'outbrain.com', 'adnxs.com', 'criteo.com', 'quantserve.com', 'amazon-adsystem.com', 'mixpanel.com', 'clarity.ms',
   'adsrvr.org', 'pubmatic.com', 'rubiconproject.com', 'openx.net', 'casalemedia.com', 'moatads.com', '2mdn.net',
@@ -12,7 +12,7 @@ const TRACKERS = ['subduepaler.cyou', 'agl003.com', 'slunkenfulgora.click', 'dou
   'popcash.net', 'clickadu.com', 'hilltopads.net', 'adcash.com', 'monetag.com', 'propu.sh', 'onclickads.net', 'bidvertiser.com',
   'adskeeper.com', 'mgid.com', 'tsyndicate.com', 'realsrv.com', 'a-ads.com', 'richads.com', 'ero-advertising.com',
   'effectivegatecpm.com', 'profitableratecpm.com', 'highperformanceformat.com', 'dolohen.com', 'acscdn.com', 'adsco.re', 'cdn4ads.com', 'trafficstars.com', 'popunder.net', 'ay267.com', 'painamour.com', 'catrck.net', 'histats.com', 'exosrv.com', 'magsrv.com', 'pemsrv.com', 'galaksion.com', 'evadav.com', 'clickaine.com', 'adspyglass.com', 'popmyads.com'];
-const POPUNDER = ['catrck.net', 'exosrv.com', 'magsrv.com', 'popmyads.com', 'clickaine.com', '073m.com', 'ay267.com', 'painamour.com', 'popads.net', 'propellerads.com', 'popcash.net', 'clickadu.com', 'hilltopads.net', 'onclickads.net', 'popunder.net', 'propu.sh', 'realsrv.com', 'exoclick.com', 'juicyads.com'];
+const POPUNDER = ['dossmanwinrow.qpon', 'ribsiuds.qpon', 'heroora.com', 'catrck.net', 'exosrv.com', 'magsrv.com', 'popmyads.com', 'clickaine.com', '073m.com', 'ay267.com', 'painamour.com', 'popads.net', 'propellerads.com', 'popcash.net', 'clickadu.com', 'hilltopads.net', 'onclickads.net', 'popunder.net', 'propu.sh', 'realsrv.com', 'exoclick.com', 'juicyads.com'];
 const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 const RULE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // Kick: el directo (Amazon IVS) no trae anuncios adentro; los videos van por Google IMA (imasdk) y los banners por GPT/doubleclick.
