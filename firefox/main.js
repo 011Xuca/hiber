@@ -42,16 +42,18 @@
     };
   }
 
-  // Anti pop-ups, prudente: ante la duda deja pasar. Solo frena VENTANAS NUEVAS hacia un sitio ajeno (nunca redirecciones ni formularios), si:
+  // Anti pop-ups, prudente: ante la duda deja pasar. Frena VENTANAS NUEVAS hacia un sitio ajeno si:
   // - el destino es una red de anuncios/pop-unders conocida, o
   // - viene de un iframe de reproductor de otro sitio (streamwish, mega...): ahí cualquier clic (play, pantalla completa, la X) abría anuncios.
   //   Widgets de comentarios/login/pagos no tienen <video>: no les aplica. YouTube/Vimeo/etc. quedan afuera (sus "compartir" son legítimos).
-  // - hace un instante tocaste el video, el fondo o una capa invisible encima de todo, no un botón/enlace real.
-  //   Login, pagos y "compartir" siempre salen de un control visible: pasan.
-  // También frena el clic en un <a> invisible que tapa la pantalla (capa trampa) hacia otro sitio.
+  // - hace un instante tocaste el video, el fondo, una capa invisible encima de todo o un iframe (el reproductor), no un botón/enlace real.
+  //   Login, pagos y "compartir" siempre salen de un control visible (o van a Google, PayPal, Mercado Pago...): pasan.
+  // - tocaste un enlace a otro sitio y en su lugar se abre un tercero (anuncio que secuestra enlaces).
+  // También frena el clic en un <a> invisible que tapa la pantalla (capa trampa) hacia otro sitio, y las REDIRECCIONES de la pestaña
+  // por código (location.href = anuncio) con las mismas reglas, salvo la del reproductor. Enlaces tocados, atrás/adelante y recargar pasan.
   // Lo apaga content.js con data-hiber-pop="0" (en iframes de otro sitio content.js no corre: ahí queda encendido).
   // Mismos dominios de anuncios que TRACKERS en background.js (sin los de estadísticas).
-  const AD = /(^|\.)(subduepaler\.cyou|agl003\.com|slunkenfulgora\.click|catrck\.net|refpa[0-9]+\.[a-z]+|doubleclick\.net|googlesyndication\.com|adnxs\.com|popads\.net|propellerads\.com|exoclick\.com|juicyads\.com|trafficjunky\.net|adsterra\.com|popcash\.net|clickadu\.com|hilltopads\.net|adcash\.com|monetag\.com|propu\.sh|onclickads\.net|bidvertiser\.com|adskeeper\.com|mgid\.com|tsyndicate\.com|realsrv\.com|a-ads\.com|richads\.com|ero-advertising\.com|effectivegatecpm\.com|profitableratecpm\.com|highperformanceformat\.com|dolohen\.com|acscdn\.com|adsco\.re|cdn4ads\.com|trafficstars\.com|popunder\.net|073m\.com|ay267\.com|painamour\.com|exosrv\.com|magsrv\.com|pemsrv\.com|galaksion\.com|evadav\.com|clickaine\.com|adspyglass\.com|popmyads\.com)$/;
+  const AD = /(^|\.)(eruptcapone\.com|dossmanwinrow\.qpon|ribsiuds\.qpon|heroora\.com|subduepaler\.cyou|agl003\.com|slunkenfulgora\.click|catrck\.net|refpa[0-9]+\.[a-z]+|doubleclick\.net|googlesyndication\.com|adnxs\.com|popads\.net|propellerads\.com|exoclick\.com|juicyads\.com|trafficjunky\.net|adsterra\.com|popcash\.net|clickadu\.com|hilltopads\.net|adcash\.com|monetag\.com|propu\.sh|onclickads\.net|bidvertiser\.com|adskeeper\.com|mgid\.com|tsyndicate\.com|realsrv\.com|a-ads\.com|richads\.com|ero-advertising\.com|effectivegatecpm\.com|profitableratecpm\.com|highperformanceformat\.com|dolohen\.com|acscdn\.com|adsco\.re|cdn4ads\.com|trafficstars\.com|popunder\.net|073m\.com|ay267\.com|painamour\.com|exosrv\.com|magsrv\.com|pemsrv\.com|galaksion\.com|evadav\.com|clickaine\.com|adspyglass\.com|popmyads\.com)$/;
   const popOn = () => document.documentElement?.dataset.hiberPop !== '0';
   // shortcut: últimas 2 partes del dominio ("com.ar" cuenta como un sitio): deja pasar de más, nunca bloquea de más.
   const site = (u) => { try { return new URL(u).hostname.split('.').slice(-2).join('.'); } catch { return ''; } };
@@ -60,8 +62,13 @@
   const CTRL = 'a,button,input,select,textarea,label,summary,[role=button],[role=link],[role=menuitem],[role=tab],[onclick],[tabindex]';
   const PLAYER = 'video,.jwplayer,.plyr,.video-js';
   const EMBED = /(^|\.)(youtube(-nocookie)?\.com|vimeo\.com|dailymotion\.com|twitch\.tv|facebook\.com|instagram\.com|tiktok\.com|twitter\.com|x\.com|spotify\.com|soundcloud\.com|google\.com)$/;
-  let clicked = null, at = 0, x = 0, y = 0;
+  // Login y pagos que a veces abren o redirigen desde un iframe (botón de Google, PayPal...): nunca se frenan por "tocaste algo que no es un botón".
+  const TRUST = /(^|\.)(google\.[a-z.]+|youtube\.com|facebook\.com|apple\.com|microsoft(online)?\.com|live\.com|paypal\.com|stripe\.com|mercadopago\.com(\.[a-z]{2})?|mercadolibre\.com(\.[a-z]{2})?|github\.com|discord\.com|twitch\.tv|x\.com|twitter\.com)$/;
+  let clicked = null, at = 0, x = 0, y = 0, blurAt = 0;
   addEventListener('pointerdown', (e) => { clicked = e.composedPath?.()[0] || e.target; at = Date.now(); x = e.clientX; y = e.clientY; }, true);
+  // Clic dentro de un iframe (el reproductor): la página no recibe ese clic, solo pierde el foco. Así lo detectan los pop-unders
+  // (jkanime, dic 2026: blur + document.activeElement = el iframe) y abren el anuncio o redirigen la pestaña desde la página.
+  addEventListener('blur', (e) => { if (e.target === window) blurAt = Date.now(); }, true);
   // Capa trampa: sin contenido visible y transparente, o fija tapando media pantalla. Los controles de formulario nunca lo son.
   const overlay = (el) => {
     if (!(el instanceof Element) || el.matches('input,select,textarea,button,label,iframe,video') || el.textContent.trim() || el.querySelector('img,svg,video,canvas,picture,iframe')) return false;
@@ -74,19 +81,44 @@
     return c ? !overlay(c) : !overlay(el) && getComputedStyle(el).cursor === 'pointer';
   };
   const isAd = (u) => AD.test(u.hostname) || /\/afu\.php\?.*zoneid=/.test(u.href); // afu.php?zoneid=: firma de Monetag/Propeller en dominios que rotan
-  const bad = (url) => {
+  // Último toque de este marco: cuándo, si fue un botón/enlace visible y a qué sitio iba el enlace. Entrar a un iframe cuenta como tocarlo.
+  const local = () => {
+    const f = document.activeElement;
+    if (blurAt > at && f?.matches?.('iframe,frame,object')) return { t: blurAt, ctrl: false, link: '' };
+    const a = clicked?.closest?.('a[href]');
+    return { t: at, ctrl: isCtrl(clicked), link: a && !overlay(a) ? site(a.href) : '' };
+  };
+  // También vale el de un marco padre del mismo sitio: los anuncios abren desde un iframe vacío creado por ellos, que nunca recibe clics.
+  const K = Symbol.for('hiber.toque');
+  try { Object.defineProperty(window, K, { value: local }); } catch { /* ya estaba */ }
+  const toque = () => {
+    let b = local();
+    for (let w = window; w !== w.parent;) {
+      w = w.parent;
+      let o;
+      try { o = w[K]?.(); } catch { break; } // padre de otro sitio: no se puede mirar
+      if (o?.t > b.t) b = o;
+    }
+    return b;
+  };
+  // nav: redirección de esta pestaña (no ventana nueva). En iframes solo se frenan destinos de anuncio: un reproductor que salta a un espejo es normal.
+  const bad = (url, nav) => {
     if (!popOn() || !own || url == null || url === '') return false;
     let u;
     try { u = new URL(url, location.href); } catch { return false; }
     if (!/^https?:$/.test(u.protocol)) return false; // about:blank, blob:, data:, mailto: pasan
     if (isAd(u)) return true; // antes que "mismo sitio": el script puede correr en un iframe de la propia red de anuncios
+    if (nav && window !== window.top) return false;
     const s = site(u.href);
     if (s === own || s === top) return false;
     const a = clicked?.closest?.('a[href]');
     if (a?.href === u.href && !overlay(a)) return false; // el enlace (visible) que tocaste
     if (!top) return false; // sin saber el sitio de la página, deja pasar
-    if (own !== top && !EMBED.test(location.hostname) && document.querySelector(PLAYER)) return true;
-    return Date.now() - at < 1000 && !isCtrl(clicked);
+    if (!nav && own !== top && !EMBED.test(location.hostname) && document.querySelector(PLAYER)) return true;
+    const t = toque();
+    if (Date.now() - t.t >= 1000) return false;
+    if (t.link && t.link !== own && t.link !== s) return true; // tocaste un enlace a otro sitio y sale un tercero
+    return !t.ctrl && !TRUST.test(u.hostname);
   };
   // Si el anuncio salió de una capa trampa, se la vuelve transparente al mouse (si no, como el anuncio "no abrió", queda tapando el play)
   // y el clic se reenvía a lo que el usuario veía debajo. Solo capas que de verdad intentaron abrir un anuncio.
@@ -112,12 +144,12 @@
   HTMLAnchorElement.prototype.click = function () {
     if (!loose(this)) return aclick.call(this);
   };
-  // Otro truco: <form target=_blank> hacia el anuncio enviado por código. Solo destinos de anuncio: un formulario real nunca va ahí.
+  // Otro truco: <form target=_blank> hacia el anuncio enviado por código. Destinos de anuncio, o una ventana nueva con las reglas de window.open.
   const fsubmit = HTMLFormElement.prototype.submit;
   HTMLFormElement.prototype.submit = function () {
     let u;
     try { u = new URL(this.action, location.href); } catch { return fsubmit.call(this); }
-    if (!(popOn() && isAd(u))) return fsubmit.call(this);
+    if (!(popOn() && (isAd(u) || (/^_blank$/i.test(this.target) && block(u.href))))) return fsubmit.call(this);
   };
   const disp = EventTarget.prototype.dispatchEvent;
   HTMLAnchorElement.prototype.dispatchEvent = function (ev) {
@@ -151,4 +183,10 @@
     try { u = a && new URL(a.href); } catch { return; }
     if (u && !a.hasAttribute('download') && (overlay(a) || isAd(u)) && block(a.href)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
+  // Redirección por código: el mismo anuncio, en vez de abrir una pestaña, a veces manda ESTA pestaña al anuncio (location.href = ...).
+  // Enlaces que tocás (userInitiated), formularios, descargas, atrás/adelante y recargar no se miran nunca.
+  window.navigation?.addEventListener('navigate', (e) => {
+    if (e.cancelable && !e.userInitiated && !e.hashChange && !e.formData && e.downloadRequest == null
+      && /^(push|replace)$/.test(e.navigationType) && bad(e.destination.url, true)) e.preventDefault();
+  });
 })();
