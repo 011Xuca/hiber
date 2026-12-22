@@ -11,10 +11,17 @@ const TRACKERS = ['eruptcapone.com', 'dossmanwinrow.qpon', 'ribsiuds.qpon', 'her
   'heapanalytics.com', 'popads.net', 'propellerads.com', 'exoclick.com', 'juicyads.com', 'trafficjunky.net', 'adsterra.com', '073m.com',
   'popcash.net', 'clickadu.com', 'hilltopads.net', 'adcash.com', 'monetag.com', 'propu.sh', 'onclickads.net', 'bidvertiser.com',
   'adskeeper.com', 'mgid.com', 'tsyndicate.com', 'realsrv.com', 'a-ads.com', 'richads.com', 'ero-advertising.com',
-  'effectivegatecpm.com', 'profitableratecpm.com', 'highperformanceformat.com', 'dolohen.com', 'acscdn.com', 'adsco.re', 'cdn4ads.com', 'trafficstars.com', 'popunder.net', 'ay267.com', 'painamour.com', 'catrck.net', 'histats.com', 'exosrv.com', 'magsrv.com', 'pemsrv.com', 'galaksion.com', 'evadav.com', 'clickaine.com', 'adspyglass.com', 'popmyads.com'];
-const POPUNDER = ['dossmanwinrow.qpon', 'ribsiuds.qpon', 'heroora.com', 'catrck.net', 'exosrv.com', 'magsrv.com', 'popmyads.com', 'clickaine.com', '073m.com', 'ay267.com', 'painamour.com', 'popads.net', 'propellerads.com', 'popcash.net', 'clickadu.com', 'hilltopads.net', 'onclickads.net', 'popunder.net', 'propu.sh', 'realsrv.com', 'exoclick.com', 'juicyads.com'];
+  'effectivegatecpm.com', 'profitableratecpm.com', 'highperformanceformat.com', 'dolohen.com', 'acscdn.com', 'adsco.re', 'cdn4ads.com', 'trafficstars.com', 'popunder.net', 'ay267.com', 'painamour.com', 'catrck.net', 'histats.com', 'exosrv.com', 'magsrv.com', 'pemsrv.com', 'galaksion.com', 'evadav.com', 'clickaine.com', 'adspyglass.com', 'popmyads.com',
+  // PelisMart (dic 2026): banner de apuestas y video previo del reproductor Embed69.
+  'franecki.net', 'franeski.net', 'quickcore.fun', 'latgw.fun', 'reichelcormier.bid', 'godsave.lgbt', 'bashirian.biz',
+  // Reproductores que usan PelisMart y jkanime (VOE, Mixdrop, Mp4upload, Streamtape, Streamwish, Filemoon).
+  'llvpn.com', 'luugy.com', 's8ey.com', 'rtmark.net', 'show-sb.com', 'bittenjuxtaposition.com', 'kqulinyfwbkyef.com', 'blockadsnot.com',
+  'protrafficinspector.com', 'portalfluently.com', 'yorkishtope.cfd', 'fixuresrethink.cfd', 'dwarfydipso.cyou', 'rabbledtimbery.qpon',
+  'afarasympus.com', 'lumbarssweepup.com', 'subgumgutwise.com', 'shottervills.com', 'novalepythons.com', 'arkitedauber.com',
+  'tryedesign.com', 'bdsclk.com', 'spendsdetachment.com'];
+const POPUNDER = ['fixuresrethink.cfd', 'dwarfydipso.cyou', 'rabbledtimbery.qpon', 's8ey.com', 'luugy.com', 'llvpn.com', 'tryedesign.com', 'bdsclk.com', 'spendsdetachment.com', 'bashirian.biz', 'dossmanwinrow.qpon', 'ribsiuds.qpon', 'heroora.com', 'catrck.net', 'exosrv.com', 'magsrv.com', 'popmyads.com', 'clickaine.com', '073m.com', 'ay267.com', 'painamour.com', 'popads.net', 'propellerads.com', 'popcash.net', 'clickadu.com', 'hilltopads.net', 'onclickads.net', 'popunder.net', 'propu.sh', 'realsrv.com', 'exoclick.com', 'juicyads.com'];
 const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
-const RULE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const RULE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 // Kick: el directo (Amazon IVS) no trae anuncios adentro; los videos van por Google IMA (imasdk) y los banners por GPT/doubleclick.
 // Sin el SDK de IMA el reproductor sigue con el directo (probado nov 2026). Solo pedidos que salen de kick.com: no toca otros sitios.
 const KICK_ADS = ['imasdk.googleapis.com', 'doubleclick.net', 'googlesyndication.com', 'googletagservices.com', 'googleadservices.com',
@@ -23,6 +30,11 @@ const KICK_ADS = ['imasdk.googleapis.com', 'doubleclick.net', 'googlesyndication
 // Rutas típicas de anuncios (complementa la lista de dominios).
 // Sin "/ads/" genérico ni xhr/other: cortaban manifiestos y APIs de reproductores (el video no cargaba hasta recargar).
 const AD_PATH = '^https?://[^/]+/.*(/pagead/|/adserver/|/adframe|/banner[_-]?ads?/|/doubleclick/)';
+// Redes que cambian de dominio cada pocos días pero no la forma de la dirección de su script: dominio/21/<hash>, dominio/3d/16/09/<hash>.js
+// y xx.dominio/<clave>/<6 números>. Solo scripts pedidos a otro sitio.
+// El hash tiene 32 letras, pero Chrome rechaza la regla (memoryLimitExceeded) si se piden todas: por eso van separadas y más cortas.
+const AD_FORMS = ['^https?://[^/]+/[0-9][0-9]?/[0-9a-f]{24}', '^https?://[a-z0-9.-]+/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]{20}',
+  '^https?://[a-z]{2}[.][a-z]+[.][a-z]+/[a-z0-9]{10,16}/[0-9]{6}([?]|$)'];
 
 const get = async () => ({ ...D, ...(await chrome.storage.local.get('s')).s });
 
@@ -102,6 +114,8 @@ async function applyRulesNow() {
     // Afiliados de apuestas (refpa1234.com, rotan de número): ni se cargan como página.
     if (s.trackers) add.push({ id: 8, action: { type: 'block' },
       condition: { regexFilter: '^https?://([^/]*[.])?refpa[0-9]+[.][a-z]+/', resourceTypes: ['main_frame', 'sub_frame'] } });
+    if (s.trackers) AD_FORMS.forEach((regexFilter, i) => add.push({ id: 12 + i, action: { type: 'block' },
+      condition: { regexFilter, domainType: 'thirdParty', resourceTypes: ['script'] } }));
     if (s.kickads) add.push({ id: 11, action: { type: 'block' },
       condition: { requestDomains: KICK_ADS, initiatorDomains: ['kick.com'], resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'ping', 'media', 'other'] } });
     if (s.fonts) add.push({ id: 2, action: { type: 'block' }, condition: { resourceTypes: ['font'] } });
