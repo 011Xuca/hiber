@@ -1,4 +1,15 @@
 # Changelog
+## 1.0.7
+### Nuevo
+- **PelisMart sin anuncios** (pelismart.mov): se va el banner de apuestas que tapaba el reproductor, los videos de publicidad antes del capítulo y las pestañas que se abrían al tocar play.
+### Arreglos
+- **jkanime volvía a abrir anuncios** en los servidores VOE, Mixdrop, Mp4upload y Streamtape. Usaban tres trucos nuevos, y los tres se frenan en cualquier sitio que incruste esos reproductores:
+  - abrir la ventana desde un iframe vacío creado en el momento, donde Hiber no veía ningún video o todavía no había llegado;
+  - envolver o tapar el reproductor con un enlace gigante al anuncio, a veces con el destino puesto recién durante el clic;
+  - abrir una pestaña en blanco para llenarla después.
+- **Mp4upload**: se oculta el recuadro de anuncio que tapaba el botón de play.
+- **Redes que cambian de dominio**: además de la lista, Hiber reconoce la forma de la dirección de sus scripts, así que siguen bloqueadas cuando estrenan un dominio nuevo. Esto también saca los avisos falsos de copias de AnimeFLV.
+- **Lista de anuncios**: se suman las redes que usan PelisMart y esos reproductores.
 ## 1.0.6
 ### Arreglos
 - **jkanime volvía a abrir anuncios**: al tocar el reproductor se abría una pestaña de apuestas (o, según el anuncio, la misma pestaña se iba al anuncio). El script nuevo no espera tu clic en la página: se da cuenta de que entraste al reproductor (un iframe) porque la página pierde el foco, y abre el anuncio desde ahí. Ahora Hiber cuenta entrar a un iframe como haber tocado el video, así que ese anuncio se frena y el clic llega al reproductor (el video arranca al primer toque).

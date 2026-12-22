@@ -53,8 +53,14 @@
   // por código (location.href = anuncio) con las mismas reglas, salvo la del reproductor. Enlaces tocados, atrás/adelante y recargar pasan.
   // Lo apaga content.js con data-hiber-pop="0" (en iframes de otro sitio content.js no corre: ahí queda encendido).
   // Mismos dominios de anuncios que TRACKERS en background.js (sin los de estadísticas).
-  const AD = /(^|\.)(eruptcapone\.com|dossmanwinrow\.qpon|ribsiuds\.qpon|heroora\.com|subduepaler\.cyou|agl003\.com|slunkenfulgora\.click|catrck\.net|refpa[0-9]+\.[a-z]+|doubleclick\.net|googlesyndication\.com|adnxs\.com|popads\.net|propellerads\.com|exoclick\.com|juicyads\.com|trafficjunky\.net|adsterra\.com|popcash\.net|clickadu\.com|hilltopads\.net|adcash\.com|monetag\.com|propu\.sh|onclickads\.net|bidvertiser\.com|adskeeper\.com|mgid\.com|tsyndicate\.com|realsrv\.com|a-ads\.com|richads\.com|ero-advertising\.com|effectivegatecpm\.com|profitableratecpm\.com|highperformanceformat\.com|dolohen\.com|acscdn\.com|adsco\.re|cdn4ads\.com|trafficstars\.com|popunder\.net|073m\.com|ay267\.com|painamour\.com|exosrv\.com|magsrv\.com|pemsrv\.com|galaksion\.com|evadav\.com|clickaine\.com|adspyglass\.com|popmyads\.com)$/;
+  const AD = /(^|\.)(franecki\.net|latgw\.fun|bashirian\.biz|llvpn\.com|luugy\.com|s8ey\.com|fixuresrethink\.cfd|dwarfydipso\.cyou|rabbledtimbery\.qpon|tryedesign\.com|bdsclk\.com|spendsdetachment\.com|eruptcapone\.com|dossmanwinrow\.qpon|ribsiuds\.qpon|heroora\.com|subduepaler\.cyou|agl003\.com|slunkenfulgora\.click|catrck\.net|refpa[0-9]+\.[a-z]+|doubleclick\.net|googlesyndication\.com|adnxs\.com|popads\.net|propellerads\.com|exoclick\.com|juicyads\.com|trafficjunky\.net|adsterra\.com|popcash\.net|clickadu\.com|hilltopads\.net|adcash\.com|monetag\.com|propu\.sh|onclickads\.net|bidvertiser\.com|adskeeper\.com|mgid\.com|tsyndicate\.com|realsrv\.com|a-ads\.com|richads\.com|ero-advertising\.com|effectivegatecpm\.com|profitableratecpm\.com|highperformanceformat\.com|dolohen\.com|acscdn\.com|adsco\.re|cdn4ads\.com|trafficstars\.com|popunder\.net|073m\.com|ay267\.com|painamour\.com|exosrv\.com|magsrv\.com|pemsrv\.com|galaksion\.com|evadav\.com|clickaine\.com|adspyglass\.com|popmyads\.com)$/;
   const popOn = () => document.documentElement?.dataset.hiberPop !== '0';
+  // Mp4upload tapa el play con el recuadro de un anuncio; sin el anuncio queda en blanco. Va acá porque content.js no corre dentro de los iframes.
+  if (/(^|\.)mp4upload\.com$/.test(location.hostname)) {
+    const st = document.createElement('style');
+    st.textContent = 'html:not([data-hiber-pop="0"]) #m4ov{display:none!important}';
+    document.documentElement?.append(st);
+  }
   // shortcut: últimas 2 partes del dominio ("com.ar" cuenta como un sitio): deja pasar de más, nunca bloquea de más.
   const site = (u) => { try { return new URL(u).hostname.split('.').slice(-2).join('.'); } catch { return ''; } };
   const own = site(self.origin), ao = location.ancestorOrigins;
@@ -75,6 +81,22 @@
     const cs = getComputedStyle(el), r = el.getBoundingClientRect();
     return +cs.opacity < 0.1 || (cs.position === 'fixed' && r.width * r.height >= innerWidth * innerHeight / 2);
   };
+  // ¿Este marco es (o cuelga de) un reproductor incrustado de otro sitio? El anuncio suele abrir desde un iframe vacío creado por él mismo,
+  // donde no hay ningún video: por eso se miran también los marcos padres que son del mismo sitio (mixdrop, streamtape, dic 2026).
+  const inPlayer = () => {
+    if (!own || !top || own === top) return false;
+    try { if (EMBED.test(new URL(self.origin).hostname)) return false; } catch { return false; }
+    for (let w = window; ; w = w.parent) {
+      try { if (w.document.querySelector(PLAYER)) return true; } catch { return false; } // padre de otro sitio: no se puede mirar
+      if (w === w.parent) return false;
+    }
+  };
+  // Enlace trampa: una capa invisible o, dentro de un reproductor, un enlace que ocupa medio marco (envuelve el video, como en mp4upload, o lo tapa).
+  const trap = (a) => {
+    if (overlay(a)) return true;
+    const r = a.getBoundingClientRect();
+    return r.width * r.height >= innerWidth * innerHeight / 2 && inPlayer();
+  };
   const isCtrl = (el) => {
     if (!(el instanceof Element)) return false;
     const c = el.closest(CTRL);
@@ -86,7 +108,7 @@
     const f = document.activeElement;
     if (blurAt > at && f?.matches?.('iframe,frame,object')) return { t: blurAt, ctrl: false, link: '' };
     const a = clicked?.closest?.('a[href]');
-    return { t: at, ctrl: isCtrl(clicked), link: a && !overlay(a) ? site(a.href) : '' };
+    return { t: at, ctrl: isCtrl(clicked), link: a && !trap(a) ? site(a.href) : '' };
   };
   // También vale el de un marco padre del mismo sitio: los anuncios abren desde un iframe vacío creado por ellos, que nunca recibe clics.
   const K = Symbol.for('hiber.toque');
@@ -103,7 +125,8 @@
   };
   // nav: redirección de esta pestaña (no ventana nueva). En iframes solo se frenan destinos de anuncio: un reproductor que salta a un espejo es normal.
   const bad = (url, nav) => {
-    if (!popOn() || !own || url == null || url === '') return false;
+    if (!popOn() || !own) return false;
+    if (url == null || /^(about:blank)?$/.test(url)) return !nav && inPlayer(); // en blanco para llenarla después: en un reproductor ajeno siempre es un anuncio (mixdrop)
     let u;
     try { u = new URL(url, location.href); } catch { return false; }
     if (!/^https?:$/.test(u.protocol)) return false; // about:blank, blob:, data:, mailto: pasan
@@ -112,9 +135,9 @@
     const s = site(u.href);
     if (s === own || s === top) return false;
     const a = clicked?.closest?.('a[href]');
-    if (a?.href === u.href && !overlay(a)) return false; // el enlace (visible) que tocaste
+    if (a?.href === u.href && !trap(a)) return false; // el enlace (visible) que tocaste
     if (!top) return false; // sin saber el sitio de la página, deja pasar
-    if (!nav && own !== top && !EMBED.test(location.hostname) && document.querySelector(PLAYER)) return true;
+    if (!nav && inPlayer()) return true;
     const t = toque();
     if (Date.now() - t.t >= 1000) return false;
     if (t.link && t.link !== own && t.link !== s) return true; // tocaste un enlace a otro sitio y sale un tercero
@@ -138,6 +161,22 @@
   window.open = function (url, ...r) {
     return block(url) ? decoy() : open.call(this, url, ...r);
   };
+  // El anuncio crea un iframe vacío y usa su window.open al instante, antes de que este archivo llegue a correr ahí adentro.
+  // Solo en marcos incrustados de otro sitio: al pedir la ventana de un iframe, su open ya sale con el control de este marco.
+  if (own && top && own !== top) {
+    const cw = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow'), seen = new WeakSet();
+    if (cw?.get) Object.defineProperty(HTMLIFrameElement.prototype, 'contentWindow', { ...cw, get() {
+      const w = cw.get.call(this);
+      try {
+        if (w && !seen.has(w) && w.document) {
+          seen.add(w);
+          const o = w.open;
+          w.open = function (url, ...r) { return block(url) ? decoy() : o.call(w, url, ...r); };
+        }
+      } catch { /* de otro sitio: no se puede tocar */ }
+      return w;
+    } });
+  }
   // Truco clásico: <a> suelto (sin insertar en la página) al que se le hace click() o dispatchEvent(click) por código.
   const loose = (a) => !a.isConnected && !a.hasAttribute('download') && block(a.href);
   const aclick = HTMLAnchorElement.prototype.click;
@@ -177,12 +216,16 @@
     if (d?.set && d.configurable) Object.defineProperty(o, k, { ...d, set(v) { if (!popper(this, k.slice(2), v)) d.set.call(this, v); } });
   }
   // Enlace trampa (capa invisible o destino de anuncio): navegación nativa (no pasa por window.open), se corta acá.
-  addEventListener('click', (e) => {
+  const onLink = (e) => {
     const a = (e.composedPath?.()[0] || e.target)?.closest?.('a[href]');
     let u;
     try { u = a && new URL(a.href); } catch { return; }
-    if (u && !a.hasAttribute('download') && (overlay(a) || isAd(u)) && block(a.href)) { e.preventDefault(); e.stopImmediatePropagation(); }
-  }, true);
+    if (!u || e.defaultPrevented || a.hasAttribute('download') || !(trap(a) || isAd(u)) || !block(a.href)) return;
+    e.preventDefault();
+    if (!a.childElementCount) e.stopImmediatePropagation(); // si envuelve al reproductor, el clic sigue de largo hasta el botón de play
+  };
+  addEventListener('click', onLink, true);
+  addEventListener('click', onLink); // otra vez al final: hay enlaces vacíos que reciben el destino recién durante el clic (VOE)
   // Redirección por código: el mismo anuncio, en vez de abrir una pestaña, a veces manda ESTA pestaña al anuncio (location.href = ...).
   // Enlaces que tocás (userInitiated), formularios, descargas, atrás/adelante y recargar no se miran nunca.
   window.navigation?.addEventListener('navigate', (e) => {
