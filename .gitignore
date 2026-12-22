@@ -6,8 +6,6 @@ logs/
 
 # Configuracion de Claude Code
 .claude/
-# Grafo local de Graphify (se regenera con: graphify update .)
-graphify-out/
 # Paquetes para las tiendas
 dist/
 
