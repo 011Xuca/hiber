@@ -1,12 +1,46 @@
-# Hiber
+<div align="center">
 
-Sleeps the tabs you don't use, blocks ads (YouTube included) and cuts RAM, CPU and network use.
-Chrome, Edge, Brave, Opera, Vivaldi and Firefox. Version 1.0.7 (see [`CHANGELOG.md`](CHANGELOG.md)).
+<a href="https://xuca.app/hiber/"><img src=".github/assets/banner.png" height="150" alt="Hiber"></a>
+
+# [Hiber](https://xuca.app/hiber/)
+
+**Free, open-source browser extension that sleeps the tabs you don't use, blocks ads (YouTube included) and cuts RAM, CPU and network use.**
+
+[![Release](https://shieldcn.dev/github/release/011Xuca/hiber.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logo=ri:FaTag&logoColor=a78bfa)](https://github.com/011Xuca/hiber/releases/latest)
+[![Downloads](https://shieldcn.dev/github/downloads/011Xuca/hiber.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logo=ri:FaDownload&logoColor=a78bfa)](https://github.com/011Xuca/hiber/releases)
+[![Stars](https://shieldcn.dev/github/stars/011Xuca/hiber.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logo=ri:FaStar&logoColor=a78bfa)](https://github.com/011Xuca/hiber/stargazers)
+[![License](https://shieldcn.dev/badge/License-MIT.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logo=ri:FaBalanceScale&logoColor=a78bfa)](LICENSE)
+[![Discord](https://shieldcn.dev/discord/1093766638421155873.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff&logo=discord&logoColor=a78bfa)](https://discord.gg/QsQzJRYB7N)
+<br>
+[![Manifest V3](https://shieldcn.dev/badge/Manifest-V3.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![Browsers](https://shieldcn.dev/badge/Browsers-Chrome_%7C_Edge_%7C_Brave_%7C_Opera_%7C_Vivaldi_%7C_Firefox.svg?variant=default&size=xs&split=true&labelColor=2a2145&labelTextColor=ffffff&color=7c3aed&valueColor=ffffff)](#install)
+
+<a href="https://ko-fi.com/011xuca"><img src="https://ko-fi.com/img/githubbutton_sm.svg" width="340" alt="Support me on Ko-fi"></a>
+
+**[Install](#install) | [What it does](#what-it-does) | [Privacy](#privacy) | [Changelog](CHANGELOG.md)**
+
+**English** | [Español](#-español)
+
+<details>
+<summary>★ Star History</summary>
+
+If Hiber helped you, leave the repo a star: it helps other people find it.
+
+<a href="https://www.star-history.com/#011Xuca/hiber&Date">
+ <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=011Xuca/hiber&type=date&legend=top-left&theme=dark">
+  <img alt="Star history of Hiber" src="https://api.star-history.com/chart?repos=011Xuca/hiber&type=date&legend=top-left" width="600">
+ </picture>
+</a>
+
+</details>
+
+</div>
+
+---
 
 <!-- DEMO GIF: record it, save it as docs/demo.gif and delete the two comment markers on the next line -->
 <!-- ![Demo](docs/demo.gif) -->
-
-🇪🇸 [Versión en español más abajo](#-español)
 
 ## What it does
 
