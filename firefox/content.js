@@ -12,7 +12,7 @@ chrome.runtime.onMessage.addListener((m, _, reply) => { if (m === 'dirty') reply
 
 const pausedHere = () => (st.pausedSites || []).some((h) => location.hostname === h || location.hostname.endsWith('.' + h));
 function apply() {
-  const s = pausedHere() ? { ...st, on: false } : st;
+  const s = st;
   const yt = /(^|\.)youtube\.com$/.test(location.hostname);
   const calm = s.on && s.motion && !yt; // en YouTube las animaciones apagadas dejan colgados sus diálogos (fondo gris)
   let css = '';
@@ -83,7 +83,9 @@ const armPip = () => { if (st?.on && st.pip) try { navigator.mediaSession.setAct
 document.addEventListener('play', armPip, true);
 setInterval(armPip, 3000); // Twitch y otros SPA reemplazan el reproductor al cambiar de canal y pierden el manejador
 const load = (s) => {
-  st = { ...D, ...s }; apply();
+  st = { ...D, ...s };
+  if (pausedHere()) st.on = false; // sitio pausado: nada de Hiber corre acá, tampoco frenar videos ni la ventana flotante
+  apply();
   // Como Opera GX: al cambiar de pestaña con un video andando, se abre solo en ventana flotante (Chrome pide permiso del sitio para esto).
   armPip();
   if (!(st.on && st.pip)) { try { navigator.mediaSession.setActionHandler('enterpictureinpicture', null); } catch { /* sin soporte */ } pipBtn?.remove(); }
@@ -134,7 +136,7 @@ if (window === top) {
   const quitar = () => { cartel?.remove(); cartel = null; };
   const trabada = () => document.readyState !== 'complete' || (document.body?.innerText || '').trim().length < 60;
   function mostrar() {
-    if (mostrado || !st?.on || pausedHere() || document.fullscreenElement || !trabada()) return;
+    if (mostrado || !st?.on || document.fullscreenElement || !trabada()) return;
     mostrado = true;
     const hosts = [...bloqueados.keys()], n = [...bloqueados.values()].reduce((a, b) => a + b, 0), E = es();
     cartel = document.createElement('div'); cartel.id = 'hiber-aviso';
