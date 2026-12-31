@@ -1,4 +1,7 @@
 # Changelog
+## 1.0.8
+### Arreglos
+- **Pausar Hiber en un sitio** ahora lo apaga del todo ahí. Antes frenaba los bloqueos, pero igual podía dormir la pestaña, parar videos sin sonido, abrir la ventana flotante y cortar la precarga.
 ## 1.0.7
 ### Nuevo
 - **PelisMart sin anuncios** (pelismart.mov): se va el banner de apuestas que tapaba el reproductor, los videos de publicidad antes del capítulo y las pestañas que se abrían al tocar play.

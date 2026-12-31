@@ -144,7 +144,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome, in
 ## 🇪🇸 Español
 
 Duerme las pestañas que no usás, bloquea anuncios (incluido YouTube) y recorta RAM, CPU y red.
-Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Versión 1.0.7 (ver [`CHANGELOG.md`](CHANGELOG.md)).
+Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Versión 1.0.8 (ver [`CHANGELOG.md`](CHANGELOG.md)).
 
 <p align="center"><img src="docs/captura-es.webp" width="370" alt="Ventana de Hiber"></p>
 

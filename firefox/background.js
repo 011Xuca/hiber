@@ -162,7 +162,7 @@ async function sweep(force, idle, all) {
   let n = 0;
   for (const t of tabs) {
     if (!force && Date.now() - t.lastAccessed < (idle ?? s.secs) * 1000) continue;
-    if (has(s.whitelist, t) || isCloudGame(t.url)) continue;
+    if (has(s.whitelist, t) || has(s.pausedSites, t) || isCloudGame(t.url)) continue;
     const must = has(s.sleepList, t);
     if (!must && !all && (t.audible || !t.autoDiscardable)) continue;
     const r = await chrome.tabs.sendMessage(t.id, 'dirty').catch(() => ({})); // pestañas abiertas antes de cargar la extensión no tienen content script: se duermen igual
