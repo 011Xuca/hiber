@@ -42,6 +42,8 @@ If Hiber helped you, leave the repo a star: it helps other people find it.
 <!-- DEMO GIF: record it, save it as docs/demo.gif and delete the two comment markers on the next line -->
 <!-- ![Demo](docs/demo.gif) -->
 
+<p align="center"><img src="docs/captura-en.webp" width="370" alt="Hiber popup"></p>
+
 ## What it does
 
 **Saves resources**
@@ -143,6 +145,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome, in
 
 Duerme las pestañas que no usás, bloquea anuncios (incluido YouTube) y recorta RAM, CPU y red.
 Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Versión 1.0.7 (ver [`CHANGELOG.md`](CHANGELOG.md)).
+
+<p align="center"><img src="docs/captura-es.webp" width="370" alt="Ventana de Hiber"></p>
 
 ### Qué hace
 
