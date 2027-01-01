@@ -30,6 +30,7 @@ function apply() {
   const h = document.documentElement;
   h.dataset.hiberYt = s.on && s.ytads ? '1' : '0';
   h.dataset.hiberTwa = s.on && s.twads ? '1' : '0';
+  h.dataset.hiberSpa = s.on && s.spads && location.hostname === 'open.spotify.com' ? '1' : '';
   h.dataset.hiberPop = s.on && s.trackers ? '1' : '0';
   h.dataset.hiberVqa = s.on && s.vqa ? '1' : '';
   h.dataset.hiberMotion = calm ? '1' : '';
@@ -64,7 +65,7 @@ function lazy() {
 
 // Pausa videos sin sonido al ocultar la pestaña y los reanuda al volver (los que suenan no se tocan).
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && (!st?.on || !st.bgvideo || isCloudGame(location.href))) return;
+  if (document.hidden && (!st?.on || !st.bgvideo || isCloudGame(location.href) || document.documentElement.dataset.hiberSpa /* un anuncio silenciado no se pausa: no volvería la música */)) return;
   if (document.hidden) {
     // 1s de espera y sin tocar el video flotante: el PiP automático y los sitios que arrancan mudos no se pausan
     setTimeout(() => document.hidden && document.querySelectorAll('video').forEach((v) => {

@@ -33,6 +33,7 @@ const TXT = {
       ytads: ['Anuncios de YouTube', 'Corta el anuncio al empezar el video; si no puede, va silenciado y a x2. YouTube cambia seguido y puede fallar.'],
       twads: ['Anuncios de Twitch', 'Silencia el anuncio mientras dura y saca los de la portada. En los canales no se pueden quitar con calidad completa.'],
       kickads: ['Anuncios de Kick', 'Corta los videos de publicidad y los banners de Kick. El directo sigue con su calidad normal.'],
+      spads: ['Anuncios de Spotify', 'Silencia el anuncio mientras dura en la web de Spotify. Va contra sus condiciones: podrían suspenderte la cuenta.'],
       vqa: ['YouTube: calidad automática', 'Fija la calidad más alta que aprovecha tu pantalla y tu red (red floja: solo la usa de tope).'],
     },
   },
@@ -70,11 +71,12 @@ const TXT = {
       ytads: ['YouTube ads', 'Cuts the ad when the video starts; if it cannot, it plays muted at 2x. YouTube changes often and this can break.'],
       twads: ['Twitch ads', 'Mutes the ad while it lasts and removes the ones on the home page. On channels they cannot be removed at full quality.'],
       kickads: ['Kick ads', 'Cuts Kick video ads and banners. The stream keeps its normal quality.'],
+      spads: ['Spotify ads', 'Mutes the ad while it lasts on the Spotify website. It is against their terms: your account could be suspended.'],
       vqa: ['YouTube: auto quality', 'Sets the highest quality your screen and network can use (weak network: only as a cap).'],
     },
   },
 };
-const GROUPS = { sleep: ['discard'], guard: ['gramOn', 'gcpuOn', 'ghard'], speed: ['pip', 'motion', 'cpu', 'lazy', 'preload', 'bgvideo', 'fonts', 'images', 'mobile', 'vqa'], ads: ['trackers', 'lists', 'ytads', 'twads', 'kickads'] };
+const GROUPS = { sleep: ['discard'], guard: ['gramOn', 'gcpuOn', 'ghard'], speed: ['pip', 'motion', 'cpu', 'lazy', 'preload', 'bgvideo', 'fonts', 'images', 'mobile', 'vqa'], ads: ['trackers', 'lists', 'ytads', 'twads', 'kickads', 'spads'] };
 
 // Tips: [¿aplica con esta config?, es, en]. Solo aparecen los que todavía no aprovechás: nunca uno sobre una función de Hiber que ya está activa.
 const COMMON = [
