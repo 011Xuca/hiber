@@ -1,5 +1,7 @@
 # Changelog
 ## 1.0.8
+### Nuevo
+- **Anuncios de Spotify:** silencia el anuncio mientras dura en la web de Spotify; no lo saltea. Viene apagado: va contra las condiciones de Spotify y podrían suspenderte la cuenta. Falta probarlo con un anuncio real.
 ### Arreglos
 - **Pausar Hiber en un sitio** ahora lo apaga del todo ahí. Antes frenaba los bloqueos, pero igual podía dormir la pestaña, parar videos sin sonido, abrir la ventana flotante y cortar la precarga.
 ## 1.0.7

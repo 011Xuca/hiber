@@ -3,7 +3,7 @@
 # version.txt a GitHub (main) para que el aviso rojo "!" de la extension coincida.
 import json, os, re, subprocess, zipfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['manifest.json', 'defaults.js', 'background.js', 'content.js', 'main.js', 'yt.js', 'twitch.js', 'ad_status.js', 'popup.html', 'popup.js', 'logo.svg']
+FILES = ['manifest.json', 'defaults.js', 'background.js', 'content.js', 'main.js', 'yt.js', 'twitch.js', 'spotify.js', 'ad_status.js', 'popup.html', 'popup.js', 'logo.svg']
 v = open('version.txt', encoding='utf-8').read().strip()
 mv = json.load(open('manifest.json', encoding='utf-8'))['version']
 # La version del manifest es la que ven el navegador y las tiendas; version.txt la que lee el aviso de actualizacion.

@@ -62,6 +62,7 @@ If Hiber helped you, leave the repo a star: it helps other people find it.
   drops fake-banner iframes ("verify you're human", "Sign in").
 - **YouTube:** skips the ad using the player's own function; if that fails, it plays it muted at 2x with "Skip" visible.
 - **Twitch:** during a break it uses the ad-free stream (360p) and returns to full quality afterwards; if that fails, it mutes the ad.
+- **Spotify (web, off by default):** mutes the ad while it lasts; it does not skip it. It is against Spotify's terms and your account could be suspended.
 - **Kick:** cuts video ads and banners without touching the live stream, which keeps its normal quality.
 
 **Extras:** RAM and CPU limiter (off by default), floating video (Alt+P), automatic YouTube quality, and a red "!"
@@ -166,6 +167,7 @@ Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Versión 1.0.8 (ver [`CHANGELOG.m
   pestaña de anuncio que igual se abra; descarta los iframes de carteles falsos ("verificá que sos humano", "Sign in").
 - **YouTube:** corta el anuncio con la función del propio reproductor; si no toma, lo pasa silenciado y a x2 con "Saltar" visible.
 - **Twitch:** durante un corte usa el stream sin anuncios (360p) y vuelve a la calidad completa al terminar; si falla, silencia el anuncio.
+- **Spotify (web, apagado de fábrica):** silencia el anuncio mientras dura; no lo saltea. Va contra las condiciones de Spotify y podrían suspenderte la cuenta.
 - **Kick:** corta los videos de publicidad y los banners sin tocar el directo, que sigue en su calidad normal.
 
 **Extras:** limitador de RAM y CPU (apagado por defecto), video flotante (Alt+P), calidad automática de YouTube y aviso

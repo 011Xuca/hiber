@@ -8,7 +8,7 @@ const P = {
 };
 
 // Por defecto: nivel Tranqui (duerme tras 10 min). unit/ytads/listas no son parte de los niveles.
-const D = { on: true, ...P.tranqui, unit: 'm', gramOn: false, gram: 4, gcpuOn: false, gcpu: 80, ghard: false, pip: true, ytads: true, twads: true, kickads: true, lists: true, vqa: false, whitelist: [], sleepList: [], pausedSites: [], lang: 'system', theme: 'system' };
+const D = { on: true, ...P.tranqui, unit: 'm', gramOn: false, gram: 4, gcpuOn: false, gcpu: 80, ghard: false, pip: true, ytads: true, twads: true, kickads: true, spads: false, lists: true, vqa: false, whitelist: [], sleepList: [], pausedSites: [], lang: 'system', theme: 'system' };
 
 // Xbox Cloud Gaming: en la cola no suena nada, pero dormir o pausar la pestaña haría perder el turno.
 const isCloudGame = (url) => /^https:\/\/(play\.xbox\.com\/|(www\.)?xbox\.com\/([a-z]{2}-[a-z]{2}\/)?play([/?#]|$))/i.test(url);
